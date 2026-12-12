@@ -2,6 +2,7 @@ package com.cadastroProduto.cadastro.controller;
 
 import com.cadastroProduto.cadastro.entity.Produto;
 import com.cadastroProduto.cadastro.repository.ProdutoRepository;
+import com.cadastroProduto.cadastro.service.ProdutoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,39 +13,34 @@ import java.util.List;
 @RequestMapping("/produto")
 public class ProdutoController {
 
-    private final ProdutoRepository produtoRepository;
-    public ProdutoController(ProdutoRepository produtoRepository) {
-        this.produtoRepository = produtoRepository;
-    }
+   private final ProdutoService produtoService;
+   public  ProdutoController(ProdutoService produtoService) {
+       this.produtoService = produtoService;
+   }
 
     @GetMapping
     public List<Produto> findAll() {
-        return produtoRepository.findAll();
+        return produtoService.listar();
     }
     @GetMapping("/{id}")
-    public ResponseEntity<Produto> findById(@PathVariable Long id) {
-        return produtoRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<Produto> buscarPorID(@PathVariable Long id) {
+            Produto produto = produtoService.procurarPorId(id);
+            return ResponseEntity.ok(produto);
     }
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Produto save(@RequestBody Produto produto) {
-        return produtoRepository.save(produto);
+    public ResponseEntity<Produto> salvar(@RequestBody Produto produto) {
+            Produto produtoCriado = produtoService.adicionar(produto);
+            return ResponseEntity.status(HttpStatus.CREATED).body(produto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Produto> update(@PathVariable Long id, @RequestBody Produto produto) {
-        if(!produtoRepository.existsById(id))
-            return ResponseEntity.notFound().build();
-        produto.setId(id);
-        return ResponseEntity.ok(produtoRepository.save(produto));
+    public ResponseEntity<Produto> atualizar(@PathVariable Long id, @RequestBody Produto produto) {
+            Produto atualizado = produtoService.atualizar(id, produto);
+            return ResponseEntity.ok(atualizado);
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if(!produtoRepository.existsById(id))
-            return ResponseEntity.notFound().build();
-        produtoRepository.deleteById(id);
-        return ResponseEntity.noContent().build();
+       produtoService.deletar(id);
+       return ResponseEntity.noContent().build();
     }
 }
