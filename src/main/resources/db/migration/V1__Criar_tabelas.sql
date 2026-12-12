@@ -1,0 +1,8 @@
+CREATE TABLE produtos(
+    ID BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL ,
+    descricao VARCHAR(200)NOT NULL ,
+    estoque INT NOT NULL ,
+    preco DECIMAL(10,2) NOT NULL
+
+)
