@@ -38,6 +38,11 @@ public class ProdutoController {
             Produto atualizado = produtoService.atualizar(id, produto);
             return ResponseEntity.ok(atualizado);
     }
+    @PatchMapping("/{id}")
+    public ResponseEntity<Produto>atualizarParcial(@PathVariable Long id, @RequestBody Produto produto) {
+       Produto atualizado = produtoService.atualizar(id, produto);
+       return ResponseEntity.ok(atualizado);
+    }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
        produtoService.deletar(id);

@@ -30,11 +30,20 @@ public class ProdutoService {
 
     public Produto atualizar(Long id, Produto produtoNovo) {
         Produto produtoExistente = procurarPorId(id);
-        produtoExistente.setNome(produtoNovo.getNome());
-        produtoExistente.setDescricao(produtoNovo.getDescricao());
-        produtoExistente.setEstoque(produtoNovo.getEstoque());
-        produtoExistente.setPreco(produtoNovo.getPreco());
-        return produtoRepository.save(produtoExistente);
+        if (produtoNovo.getNome() !=null) {produtoExistente.setNome(produtoNovo.getNome());}
+        if (produtoNovo.getDescricao() !=null) {produtoExistente.setDescricao(produtoNovo.getDescricao());}
+        if (produtoNovo.getEstoque() !=null) {produtoExistente.setEstoque(produtoNovo.getEstoque());}
+        if (produtoNovo.getPreco() !=null) {produtoExistente.setPreco(produtoNovo.getPreco());}
+        return produtoExistente;
+    }
+    public  Produto atualizarParcial(Long id, Produto produtoNovo) {
+        Produto produtoExistente = procurarPorId(id);
+        if (produtoNovo.getNome() !=null) {produtoExistente.setNome(produtoNovo.getNome());}
+        if (produtoNovo.getDescricao() !=null) {produtoExistente.setDescricao(produtoNovo.getDescricao());}
+        if (produtoNovo.getEstoque() !=null) {produtoExistente.setEstoque(produtoNovo.getEstoque());}
+        if (produtoNovo.getPreco() !=null) {produtoExistente.setPreco(produtoNovo.getPreco());}
+        return produtoExistente;
+
     }
 
     public void deletar(Long id) {
